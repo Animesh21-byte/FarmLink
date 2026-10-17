@@ -24,7 +24,8 @@ document.querySelector('#loginForm').addEventListener('submit', async event => {
     if (!response.ok) throw new Error('Invalid email or password.');
 
     const data = await response.json();
-    sessionStorage.setItem('sellerId',data.Id || '');
+    sessionStorage.setItem('sellerEmail',data.email || '');
+    console.log("email = "+data.email);
     const role = String(data.role || data.userRole || '').toUpperCase();
     if (role == 'SELLER') window.location.assign('seller/index.html');
     else if (role == 'BUYER') window.location.assign('buyer/index.html');

@@ -9,10 +9,11 @@ document.querySelector('#listingForm').addEventListener('submit', async event =>
     quantity: Number(document.querySelector('#quantity').value),
     price: Number(document.querySelector('#pricePerKg').value),
     location: document.querySelector('#location').value.trim(),
-    sellerId: sessionStorage.getItem("sellerId")
+    sellerEmail: sessionStorage.getItem("sellerEmail")
   };
 
   try {
+    console.log(payload.sellerEmail);
     const response = await fetch(CREATE_CROP_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

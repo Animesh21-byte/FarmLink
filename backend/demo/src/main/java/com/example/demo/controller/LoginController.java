@@ -29,7 +29,7 @@ public class LoginController{
 
         return ResponseEntity.ok(Map.of(
             "role", fetchedUser.get().getRole().name(),
-            "name", fetchedUser.get().getName()
+            "email", fetchedUser.get().getEmail()
         ));
     }
 }
