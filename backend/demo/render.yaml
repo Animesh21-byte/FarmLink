@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: farmlink-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: MONGO_API_KEY
+        sync: false

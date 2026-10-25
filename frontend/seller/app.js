@@ -7,12 +7,13 @@ document.querySelector('#listingForm').addEventListener('submit', async event =>
   const payload = {
     name: document.querySelector('#name').value.trim(),
     quantity: Number(document.querySelector('#quantity').value),
-    pricePerKg: Number(document.querySelector('#pricePerKg').value),
+    price: Number(document.querySelector('#pricePerKg').value),
     location: document.querySelector('#location').value.trim(),
-    description: document.querySelector('#description').value.trim()
+    sellerEmail: sessionStorage.getItem("sellerEmail")
   };
 
   try {
+    console.log(payload.sellerEmail);
     const response = await fetch(CREATE_CROP_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

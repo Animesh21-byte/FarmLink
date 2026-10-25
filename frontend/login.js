@@ -1,4 +1,4 @@
-const LOGIN_URL = 'http://localhost:9090/api/login';
+const LOGIN_URL = '/api/login';
 
 document.querySelector('#loginForm').addEventListener('submit', async event => {
   event.preventDefault();

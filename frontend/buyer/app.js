@@ -1,4 +1,4 @@
-const CROPS_API_URL = 'http://localhost:9090/api/crops';
+const CROPS_API_URL = '/api/crops';
 let crops = [];
 
 function cropValue(crop, ...keys) {

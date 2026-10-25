@@ -10,12 +10,14 @@ import com.example.demo.entity.Crops;
 import com.example.demo.service.CropsService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 
 
 
 @RestController 
 @RequestMapping("/api/crops")
+@CrossOrigin(origins = "*")
 public class CropsController {
     @Autowired 
     private CropsService cropsService;
@@ -29,6 +31,5 @@ public class CropsController {
     @GetMapping
     public ResponseEntity<List<Crops>> getMethodName() {
         return new ResponseEntity<>(cropsService.getAllCrops(),HttpStatus.OK);
-    }
-    
+    }   
 }

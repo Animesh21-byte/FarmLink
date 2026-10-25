@@ -1,4 +1,4 @@
-const REGISTER_URL = 'http://localhost:9090/api/register';
+const REGISTER_URL = '/api/register';
 
 document.querySelector('#registerForm').addEventListener('submit', async event => {
   event.preventDefault();

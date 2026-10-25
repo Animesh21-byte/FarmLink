@@ -11,6 +11,7 @@ import com.example.demo.service.UserService;
 
 @Controller
 @RequestMapping("/api/register")
+@CrossOrigin(origins = "*")
 public class RegistrationController {
     @Autowired 
     private UserService userService;
