@@ -1,4 +1,4 @@
-const CREATE_CROP_URL = '/api/crops';
+const CREATE_CROP_URL = farmlinkApiUrl('/api/crops');
 
 document.querySelector('#listingForm').addEventListener('submit', async event => {
   event.preventDefault();

@@ -1,4 +1,4 @@
-const CROPS_API_URL = '/api/crops';
+const CROPS_API_URL = farmlinkApiUrl('/api/crops');
 let crops = [];
 
 function cropValue(crop, ...keys) {

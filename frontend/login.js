@@ -1,4 +1,4 @@
-const LOGIN_URL = '/api/login';
+const LOGIN_URL = farmlinkApiUrl('/api/login');
 
 document.querySelector('#loginForm').addEventListener('submit', async event => {
   event.preventDefault();
@@ -18,7 +18,6 @@ document.querySelector('#loginForm').addEventListener('submit', async event => {
     const response = await fetch(LOGIN_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      credentials: 'same-origin',
       body: JSON.stringify(payload)
     });
     if (!response.ok) throw new Error('Invalid email or password.');
