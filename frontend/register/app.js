@@ -1,4 +1,4 @@
-const REGISTER_URL = farmlinkApiUrl('/api/register');
+const REGISTER_URL = farmlinkApiUrl('/auth/register');
 
 document.querySelector('#registerForm').addEventListener('submit', async event => {
   event.preventDefault();

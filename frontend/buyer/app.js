@@ -28,7 +28,10 @@ function renderCrops() {
 async function loadCrops() {
   const message = document.querySelector('#marketplaceMessage');
   try {
-    const response = await fetch(CROPS_API_URL);
+    const response = await fetch(CROPS_API_URL,{
+      method:"GET",
+      credentials:"include"
+    });
     if (!response.ok) throw new Error(`The server returned ${response.status}.`);
     const data = await response.json();
     crops = Array.isArray(data) ? data : (data.content || data.crops || []);

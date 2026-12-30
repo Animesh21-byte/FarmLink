@@ -17,7 +17,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController 
 @RequestMapping("/api/crops")
-@CrossOrigin(origins = "*")
+@CrossOrigin(
+    origins = {
+        "http://localhost:5500",
+        "http://127.0.0.1:5500",
+        "https://farmlink-frontend-sigma.vercel.app/"
+    },
+    allowCredentials = "true"
+)
 public class CropsController {
     @Autowired 
     private CropsService cropsService;

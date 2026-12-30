@@ -17,7 +17,8 @@ document.querySelector('#listingForm').addEventListener('submit', async event =>
     const response = await fetch(CREATE_CROP_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      credentials: "include"
     });
     if (!response.ok) throw new Error(`The server returned ${response.status}.`);
     message.textContent = 'Crop published successfully.';

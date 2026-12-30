@@ -1,36 +1,55 @@
-const LOGIN_URL = farmlinkApiUrl('/api/login');
+const LOGIN_URL = farmlinkApiUrl('/auth/login');
 
 document.querySelector('#loginForm').addEventListener('submit', async event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const errorMessage = document.querySelector('.wrong-credentials');
-  errorMessage.style.display = 'none';
+    event.preventDefault();
 
-  if (!form.checkValidity()) { form.reportValidity(); return; }
+    const form = event.currentTarget;
+    const errorMessage = document.querySelector('.wrong-credentials');
 
-  const payload = {
-    email: document.querySelector('#email').value.trim(),
-    password: document.querySelector('#password').value,
-    remember: document.querySelector('[name="remember"]').checked
-  };
+    errorMessage.style.display = 'none';
 
-  try {
-    const response = await fetch(LOGIN_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!response.ok) throw new Error('Invalid email or password.');
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
 
-    const data = await response.json();
-    sessionStorage.setItem('sellerEmail',data.email || '');
-    console.log("email = "+data.email);
-    const role = String(data.role || data.userRole || '').toUpperCase();
-    if (role == 'SELLER') window.location.assign('seller/index.html');
-    else if (role == 'BUYER') window.location.assign('buyer/index.html');
-    else throw new Error('Your account does not have a valid role.');
-  } catch (error) {
-    errorMessage.textContent = error.message;
-    errorMessage.style.display = 'block';
-  }
+    const payload = {
+        username: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
+    };
+
+    try {
+        const response = await fetch(LOGIN_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload),
+            credentials: 'include'
+        });
+
+        if (!response.ok) {
+            throw new Error('Invalid email or password.');
+        }
+
+        const data = await response.json();
+
+        const role = String(data.role || '').toUpperCase();
+
+        if (role === 'SELLER') {
+            sessionStorage.setItem('sellerEmail', data.email || '');
+            window.location.assign('seller/index.html');
+        }
+        else if (role === 'BUYER') {
+            window.location.assign('buyer/index.html');
+        }
+        else {
+            throw new Error('Your account does not have a valid role.');
+        }
+
+    } catch (error) {
+        errorMessage.textContent = error.message;
+        errorMessage.style.display = 'block';
+    }
 });

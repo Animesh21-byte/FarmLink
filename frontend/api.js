@@ -1,7 +1,7 @@
-const LOCAL = false;
+const LOCAL = true;
 
 const FARMLINK_API_BASE_URL = LOCAL
-    ? "http://localhost:9090"
+    ? "http://127.0.0.1:9090"
     : "https://farmlink-v0jh.onrender.com";
 
 function farmlinkApiUrl(path) {
