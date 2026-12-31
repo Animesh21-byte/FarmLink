@@ -66,7 +66,7 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth->
                     auth.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/auth/login","/auth/register","/health-check").permitAll()
                         /* .requestMatchers("/api/buyer/**").hasRole("BUYER") */
                         /* .requestMatchers("/api/seller/**").hasRole("SELLER") */
                         .anyRequest().authenticated()
